@@ -1,0 +1,27 @@
+{
+  "name": "monster-energy-site",
+  "version": "1.0.0",
+  "description": "Dynamic Monster Energy product showcase website with scroll-driven animations, banner morph effect, and React floating can component.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js"
+  },
+  "dependencies": {
+    "express": "^4.18.2",
+    "cors": "^2.8.5"
+  },
+  "engines": {
+    "node": ">=16.0.0"
+  },
+  "keywords": [
+    "monster-energy",
+    "energy-drink",
+    "showcase",
+    "scroll-animation",
+    "parallax",
+    "react"
+  ],
+  "author": "",
+  "license": "ISC"
+}

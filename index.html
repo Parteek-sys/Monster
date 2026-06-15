@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<!--
+  FILE: index.html
+  PURPOSE: Main HTML structure for the Monster Energy product showcase site.
+           Links all CSS and JS files. Defines DOM structure for all sections.
+           Loads React and Babel via CDN for Can.jsx component.
+
+  IMPORTS / LINKS:
+    CSS  → styles/main.css
+    JS   → scripts/banner.js  (ES module — banner hover/morph effect)
+    JS   → scripts/main.js    (ES module — scroll, background, products, cursor)
+    JSX  → components/Can.jsx (Babel-transpiled — React floating can component)
+    CDN  → React 18, ReactDOM 18 (unpkg)
+    CDN  → Babel Standalone (for JSX parsing in browser)
+
+  IMAGE REFERENCES:
+    IMAGE_1 → /assets/monster_can.png         (Can.jsx, #can-root)
+    IMAGE_2 → /assets/banner_default.jpg      (styles/main.css → .hero-banner__default-layer)
+    IMAGE_3 → /assets/banner_hover.jpg        (styles/main.css → .hero-banner__hover-layer)
+    IMAGE_4 → /assets/bg_green.jpg            (styles/main.css → .product-section--green)
+    IMAGE_5 → /assets/bg_silver.jpg           (styles/main.css → .product-section--silver)
+    IMAGE_6 → /assets/bg_blue.jpg             (styles/main.css → .product-section--blue)
+
+  FOLDER STRUCTURE:
+  ┌─ index.html                   ← this file
+  ├─ /assets
+  │   ├─ monster_can.png          ← IMAGE_1: floating animated can (transparent PNG)
+  │   ├─ banner_default.jpg       ← IMAGE_2: default hero banner
+  │   ├─ banner_hover.jpg         ← IMAGE_3: hero banner hover reveal layer
+  │   ├─ bg_green.jpg             ← IMAGE_4: Section 1 background texture
+  │   ├─ bg_silver.jpg            ← IMAGE_5: Section 2 background texture
+  │   └─ bg_blue.jpg              ← IMAGE_6: Section 3 background texture
+  ├─ /styles
+  │   └─ main.css                 ← all styles, animations, layout
+  ├─ /scripts
+  │   ├─ main.js                  ← scroll, background, products, cursor
+  │   └─ banner.js                ← banner hover/morph effect only
+  ├─ /components
+  │   └─ Can.jsx                  ← React animated can component
+  ├─ /api
+  │   └─ products.php             ← PHP product data endpoint
+  ├─ server.js                    ← Node.js Express server
+  └─ package.json                 ← Node dependencies
+-->
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="Monster Energy — Unleash the Beast. Official product showcase." />
+    <title>Monster Energy — Unleash the Beast</title>
+
+    <!-- Google Fonts: Display + Body -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Rajdhani:wght@400;500;600;700&family=Inter:wght@300;400;500&display=swap" rel="stylesheet" />
+
+    <!-- Main stylesheet — links to all visual styles, animations, layout -->
+    <link rel="stylesheet" href="styles/main.css" />
+
+    <!-- React 18 via CDN (no build step required) -->
+    <script crossorigin src="https://unpkg.com/react@18/umd/react.production.min.js"></script>
+    <script crossorigin src="https://unpkg.com/react-dom@18/umd/react-dom.production.min.js"></script>
+
+    <!-- Babel Standalone — transpiles Can.jsx in the browser -->
+    <script src="https://unpkg.com/@babel/standalone/babel.min.js"></script>
+</head>
+
+<body data-phase="1">
+
+    <!-- ─────────────────────────────────────────
+       CUSTOM CURSOR (positioned by main.js)
+  ───────────────────────────────────────── -->
+    <div class="custom-cursor" aria-hidden="true"></div>
+
+    <!-- ─────────────────────────────────────────
+       FLOATING CAN MOUNT POINT
+       React mounts Can.jsx here (components/Can.jsx)
+       Image: monster_can.png (IMAGE_1)
+  ───────────────────────────────────────── -->
+    <div id="can-root" aria-hidden="true"></div>
+
+    <!-- ─────────────────────────────────────────
+       SECTION 1: HERO BANNER
+       IMAGE_2 → .hero-banner__default-layer (banner_default.jpg)
+       IMAGE_3 → .hero-banner__hover-layer   (banner_hover.jpg)
+       Hover morph logic lives in scripts/banner.js
+  ───────────────────────────────────────── -->
+    <section class="hero-banner" aria-label="Monster Energy hero banner">
+
+        <!-- Default banner — IMAGE_2: banner_default.jpg (always visible) -->
+        <div class="hero-banner__default-layer" aria-hidden="true"></div>
+
+        <!-- Hover reveal layer — IMAGE_3: banner_hover.jpg (revealed by cursor) -->
+        <div class="hero-banner__hover-layer" aria-hidden="true"></div>
+
+
+    </section>
+
+    <!-- ─────────────────────────────────────────
+       MAIN CONTENT — Product sections below hero
+       Background color transitions are driven by scroll via main.js
+  ───────────────────────────────────────── -->
+    <main class="content-wrapper">
+
+        <!-- ─────────────────────────────────────
+         PRODUCT SECTION 1 — GREEN PHASE (0–33% scroll)
+         Background: IMAGE_4 (bg_green.jpg) blended with #B5FF00
+         Product data injected by main.js from /api/products
+    ───────────────────────────────────────── -->
+        <section class="product-section product-section--green" data-product-id="1" aria-label="Monster Original product section">
+            <div class="product-section__number" aria-hidden="true">01</div>
+            <div class="product-section__accent-bar" aria-hidden="true"></div>
+
+            <div class="product-section__inner section-content-loading">
+                <p class="product-section__eyebrow">Monster Energy — 01</p>
+                <h2 class="product-section__name">Monster Original</h2>
+                <p class="product-section__tagline">Unleash the Beast</p>
+                <p class="product-section__description">
+                    The original Monster Energy blend. A massive monster of an energy drink with a heavy-duty Monster kick. Packed with B vitamins, ginseng, and our legendary Monster Energy Blend — engineered to fuel your body and ignite your mind.
+                </p>
+                <a class="product-section__cta" href="#" role="button">Get Energized</a>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────
+         PRODUCT SECTION 2 — SILVER PHASE (33–66% scroll)
+         Background: IMAGE_5 (bg_silver.jpg) blended with #EFEFEF
+         Product data injected by main.js from /api/products
+    ───────────────────────────────────────── -->
+        <section class="product-section product-section--silver" data-product-id="2" aria-label="Monster Ultra product section">
+            <div class="product-section__number" aria-hidden="true">02</div>
+            <div class="product-section__accent-bar" aria-hidden="true"></div>
+
+            <div class="product-section__inner section-content-loading">
+                <p class="product-section__eyebrow">Monster Energy — 02</p>
+                <h2 class="product-section__name">Monster Ultra</h2>
+                <p class="product-section__tagline">Zero Sugar. Full Monster.</p>
+                <p class="product-section__description">
+                    Monster Ultra is light, crisp, and refreshing with zero sugar and only 10 calories. The same Monster kick you love, in a lighter package. The iconic silver can delivers a clean, crisp taste that hits different.
+                </p>
+                <a class="product-section__cta" href="#" role="button">Go Ultra</a>
+            </div>
+        </section>
+
+        <!-- ─────────────────────────────────────
+         PRODUCT SECTION 3 — BLUE PHASE (66–100% scroll)
+         Background: IMAGE_6 (bg_blue.jpg) blended with #00CFFF
+         Product data injected by main.js from /api/products
+    ───────────────────────────────────────── -->
+        <section class="product-section product-section--blue" data-product-id="3" aria-label="Monster Hydro product section">
+            <div class="product-section__number" aria-hidden="true">03</div>
+            <div class="product-section__accent-bar" aria-hidden="true"></div>
+
+            <div class="product-section__inner section-content-loading">
+                <p class="product-section__eyebrow">Monster Energy — 03</p>
+                <h2 class="product-section__name">Monster Hydro</h2>
+                <p class="product-section__tagline">Still Water. Still Wild.</p>
+                <p class="product-section__description">
+                    Monster Hydro is a non-carbonated energy drink that combines the Monster Energy Blend with coconut water for superior hydration. Whether you're training hard or just getting through the day — Hydro has your back.
+                </p>
+                <a class="product-section__cta" href="#" role="button">Stay Hydrated</a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ─────────────────────────────────────────
+       FOOTER
+  ───────────────────────────────────────── -->
+    <footer class="site-footer">
+        <div class="site-footer__logo" aria-label="Monster Energy">M</div>
+        <p>© 2024 Monster Energy Company. All Rights Reserved.</p>
+    </footer>
+
+    <!-- ─────────────────────────────────────────
+       SCRIPTS — ES Modules
+       banner.js: loaded first (hero section logic)
+       main.js:   loaded second (scroll + products + cursor)
+  ───────────────────────────────────────── -->
+    <script type="module" src="scripts/banner.js"></script>
+    <script type="module" src="scripts/main.js"></script>
+
+    <!-- ─────────────────────────────────────────
+       REACT COMPONENT — Can.jsx
+       Loaded via Babel Standalone (transpiles JSX in browser)
+       Mounts into #can-root — IMAGE_1: monster_can.png
+  ───────────────────────────────────────── -->
+    <script type="text/babel" data-type="module" src="components/Can.jsx"></script>
+
+</body>
+
+</html>

@@ -1,0 +1,715 @@
+/*
+ * FILE: styles/main.css
+ * PURPOSE: All visual styles, animations, layout, and typography for the Monster Energy showcase site.
+ * IMPORTS/LINKS: Linked from index.html via <link rel="stylesheet" href="styles/main.css">
+ * IMAGE REFERENCES:
+ *   - IMAGE_1: /assets/monster_can.png  → used as the floating can element
+ *   - IMAGE_2: /assets/banner_default.jpg → hero section default background
+ *   - IMAGE_3: /assets/banner_hover.jpg  → hero section hover-reveal layer
+ *   - IMAGE_4: /assets/bg_green.jpg      → Section 1 background texture
+ *   - IMAGE_5: /assets/bg_silver.jpg     → Section 2 background texture
+ *   - IMAGE_6: /assets/bg_blue.jpg       → Section 3 background texture
+ */
+
+
+/* ─────────────────────────────────────────
+   RESET & BASE
+───────────────────────────────────────── */
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    font-size: 16px;
+}
+
+body {
+    background-color: var(--bg-color, #0a0a0a);
+    transition: background-color 0.7s ease;
+    font-family: 'Rajdhani', 'Oswald', 'Arial Narrow', Arial, sans-serif;
+    color: #ffffff;
+    overflow-x: hidden;
+    cursor: none;
+}
+
+
+/* ─────────────────────────────────────────
+   CSS CUSTOM PROPERTIES (DESIGN TOKENS)
+───────────────────────────────────────── */
+
+:root {
+    --bg-color: #0a0a0a;
+    --color-green-phase: #B5FF00;
+    --color-silver-phase: #EFEFEF;
+    --color-blue-phase: #00CFFF;
+    --color-accent-green: #39ff14;
+    --color-monster-dark: #0a0a0a;
+    --can-translate-y: 0px;
+    --section-transition: 0.7s ease;
+    --font-display: 'Rajdhani', 'Oswald', 'Arial Narrow', Arial, sans-serif;
+    --font-body: 'Inter', 'Segoe UI', system-ui, sans-serif;
+}
+
+
+/* ─────────────────────────────────────────
+   CUSTOM CURSOR
+───────────────────────────────────────── */
+
+.custom-cursor {
+    position: fixed;
+    width: 20px;
+    height: 20px;
+    border: 2px solid #39ff14;
+    border-radius: 50%;
+    pointer-events: none;
+    z-index: 9999;
+    transform: translate(-50%, -50%);
+    transition: width 0.15s ease, height 0.15s ease, border-color 0.3s ease, background-color 0.3s ease;
+    mix-blend-mode: difference;
+}
+
+.custom-cursor.cursor-expanded {
+    width: 40px;
+    height: 40px;
+    background-color: rgba(57, 255, 20, 0.15);
+}
+
+body[data-phase="2"] .custom-cursor {
+    border-color: #888888;
+}
+
+body[data-phase="3"] .custom-cursor {
+    border-color: #00CFFF;
+}
+
+
+/* ─────────────────────────────────────────
+   HERO BANNER SECTION — IMAGE_2 + IMAGE_3
+───────────────────────────────────────── */
+
+.hero-banner {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 1;
+}
+
+
+/* Default banner layer — IMAGE_2: banner_default.jpg */
+
+.hero-banner__default-layer {
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/banner_default.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 1;
+}
+
+
+/* Hover-reveal layer — IMAGE_3: banner_hover.jpg */
+
+.hero-banner__hover-layer {
+    position: absolute;
+    inset: 0;
+    background-image: url('../assets/banner_hover.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    z-index: 2;
+    clip-path: circle(0px at 50% 50%);
+    transition: clip-path 0.6s ease-out;
+    will-change: clip-path;
+}
+
+
+/* Touch device: crossfade toggle */
+
+.hero-banner__hover-layer.touch-visible {
+    clip-path: circle(100% at 50% 50%);
+    transition: clip-path 0.5s ease-in-out;
+}
+
+
+/* Banner content overlay */
+
+.hero-banner__content {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 50;
+    text-align: center;
+    padding: 2rem;
+    pointer-events: none;
+    user-select: none;
+    background: transparent;
+    width: 100%;
+    max-width: 90%;
+}
+
+.hero-banner__logo-symbol {
+    font-size: clamp(5rem, 15vw, 12rem);
+    font-weight: 900;
+    line-height: 0.85;
+    letter-spacing: -0.04em;
+    color: #39ff14;
+    text-shadow: 0 0 20px rgba(57, 255, 20, 0.9), 0 0 40px rgba(57, 255, 20, 0.6), 0 0 80px rgba(57, 255, 20, 0.3);
+    font-family: var(--font-display);
+    text-transform: uppercase;
+    background-color: transparent;
+    background-image: none;
+}
+
+.hero-banner__title {
+    font-size: clamp(2rem, 5vw, 4.5rem);
+    font-weight: 700;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: #ffffff;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.8), 0 0 20px rgba(0, 0, 0, 0.6);
+    margin-top: 0.5rem;
+    background-color: transparent;
+    background-image: none;
+}
+
+.hero-banner__subtitle {
+    font-size: clamp(0.85rem, 2vw, 1.2rem);
+    font-weight: 400;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.75);
+    text-shadow: 0 1px 3px rgba(0, 0, 0, 0.9);
+    margin-top: 0.75rem;
+    font-family: var(--font-body);
+    background-color: transparent;
+    background-image: none;
+}
+
+.hero-banner__scroll-cue {
+    position: absolute;
+    bottom: 2.5rem;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 50;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    opacity: 0.7;
+    animation: scroll-cue-pulse 2s ease-in-out infinite;
+    background-color: transparent;
+    background-image: none;
+}
+
+.hero-banner__scroll-cue span {
+    font-size: 0.7rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: #39ff14;
+    font-family: var(--font-body);
+    background-color: transparent;
+    background-image: none;
+}
+
+.hero-banner__scroll-arrow {
+    width: 1px;
+    height: 40px;
+    background: linear-gradient(to bottom, #39ff14, transparent);
+}
+
+@keyframes scroll-cue-pulse {
+    0%,
+    100% {
+        opacity: 0.4;
+        transform: translateX(-50%) translateY(0);
+    }
+    50% {
+        opacity: 1;
+        transform: translateX(-50%) translateY(6px);
+    }
+}
+
+
+/* ─────────────────────────────────────────
+   FLOATING CAN CONTAINER — IMAGE_1
+───────────────────────────────────────── */
+
+#can-root {
+    position: fixed;
+    top: 0;
+    right: 8vw;
+    width: 180px;
+    height: 100vh;
+    z-index: 100;
+    pointer-events: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.can-wrapper {
+    position: relative;
+    width: 160px;
+    transform: translateY(var(--can-translate-y, 0px));
+    transition: transform 0.1s linear, opacity 0.4s ease, filter 0.5s ease;
+    opacity: 0;
+    will-change: transform, filter;
+    animation: can-idle-rotate 4s ease-in-out infinite, can-breathe 3s ease-in-out infinite;
+}
+
+.can-wrapper.can-visible {
+    opacity: 1;
+}
+
+
+/* Glow phases */
+
+.can-wrapper.can-phase-1 {
+    filter: drop-shadow(0 0 18px #B5FF00) drop-shadow(0 0 8px rgba(181, 255, 0, 0.6));
+}
+
+.can-wrapper.can-phase-2 {
+    filter: drop-shadow(0 0 18px #d0d0d0) drop-shadow(0 0 8px rgba(208, 208, 208, 0.5));
+}
+
+.can-wrapper.can-phase-3 {
+    filter: drop-shadow(0 0 18px #00CFFF) drop-shadow(0 0 8px rgba(0, 207, 255, 0.6));
+}
+
+.can-image {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+
+/* Idle gentle oscillation ±8 degrees */
+
+@keyframes can-idle-rotate {
+    0% {
+        --can-idle-rotation: 0deg;
+        transform: translateY(var(--can-translate-y, 0px)) rotate(0deg);
+    }
+    25% {
+        transform: translateY(var(--can-translate-y, 0px)) rotate(8deg);
+    }
+    75% {
+        transform: translateY(var(--can-translate-y, 0px)) rotate(-8deg);
+    }
+    100% {
+        transform: translateY(var(--can-translate-y, 0px)) rotate(0deg);
+    }
+}
+
+
+/* Breathing scale 1.0 → 1.03 → 1.0 */
+
+@keyframes can-breathe {
+    0%,
+    100% {
+        transform: scale(1.0);
+    }
+    50% {
+        transform: scale(1.03);
+    }
+}
+
+
+/* Combine both animations cleanly */
+
+.can-wrapper {
+    animation: can-idle-rotate 4s ease-in-out infinite, can-breathe 3s ease-in-out infinite;
+}
+
+
+/* ─────────────────────────────────────────
+   MAIN CONTENT WRAPPER
+───────────────────────────────────────── */
+
+.content-wrapper {
+    position: relative;
+    z-index: 2;
+}
+
+
+/* ─────────────────────────────────────────
+   PRODUCT CONTENT SECTIONS
+───────────────────────────────────────── */
+
+.product-section {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 8rem 6rem 8rem 8rem;
+    overflow: hidden;
+    background-attachment: fixed;
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+
+/* Section 1 — Green phase — IMAGE_4: bg_green.jpg */
+
+.product-section--green {
+    background-image: url('../assets/bg_green.jpg');
+    background-color: #B5FF00;
+    background-blend-mode: multiply;
+}
+
+
+/* Section 2 — Silver phase — IMAGE_5: bg_silver.jpg */
+
+.product-section--silver {
+    background-image: url('../assets/bg_silver.jpg');
+    background-color: #EFEFEF;
+    background-blend-mode: screen;
+}
+
+
+/* Section 3 — Blue phase — IMAGE_6: bg_blue.jpg */
+
+.product-section--blue {
+    background-image: url('../assets/bg_blue.jpg');
+    background-color: #00CFFF;
+    background-blend-mode: multiply;
+}
+
+
+/* Section inner layout */
+
+.product-section__inner {
+    position: relative;
+    z-index: 2;
+    max-width: 560px;
+}
+
+
+/* Phase-specific text colors */
+
+.product-section--green .product-section__inner {
+    color: #1a3300;
+}
+
+.product-section--silver .product-section__inner {
+    color: #222222;
+}
+
+.product-section--blue .product-section__inner {
+    color: #002244;
+}
+
+
+/* Section decorative number */
+
+.product-section__number {
+    font-size: clamp(5rem, 12vw, 9rem);
+    font-weight: 900;
+    line-height: 1;
+    opacity: 0.12;
+    position: absolute;
+    top: 3rem;
+    left: 4rem;
+    font-family: var(--font-display);
+    letter-spacing: -0.04em;
+    pointer-events: none;
+    user-select: none;
+}
+
+.product-section--green .product-section__number {
+    color: #1a3300;
+}
+
+.product-section--silver .product-section__number {
+    color: #111111;
+}
+
+.product-section--blue .product-section__number {
+    color: #002244;
+}
+
+
+/* Eyebrow label */
+
+.product-section__eyebrow {
+    font-size: 0.7rem;
+    letter-spacing: 0.5em;
+    text-transform: uppercase;
+    opacity: 0.6;
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-weight: 600;
+}
+
+
+/* Product name headline */
+
+.product-section__name {
+    font-size: clamp(2.5rem, 6vw, 5rem);
+    font-weight: 900;
+    line-height: 0.9;
+    text-transform: uppercase;
+    letter-spacing: -0.02em;
+    margin-bottom: 1.25rem;
+    font-family: var(--font-display);
+}
+
+
+/* Tagline */
+
+.product-section__tagline {
+    font-size: clamp(1rem, 2.5vw, 1.5rem);
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    margin-bottom: 1.5rem;
+    font-family: var(--font-display);
+    opacity: 0.85;
+}
+
+
+/* Description paragraph */
+
+.product-section__description {
+    font-size: clamp(0.9rem, 1.5vw, 1.05rem);
+    line-height: 1.7;
+    max-width: 420px;
+    opacity: 0.8;
+    font-family: var(--font-body);
+    margin-bottom: 2.5rem;
+}
+
+
+/* CTA Button */
+
+.product-section__cta {
+    display: inline-block;
+    padding: 0.85rem 2.5rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.35em;
+    text-transform: uppercase;
+    text-decoration: none;
+    border: 2px solid currentColor;
+    font-family: var(--font-display);
+    position: relative;
+    cursor: pointer;
+    overflow: hidden;
+    transition: color 0.3s ease, background-color 0.3s ease, transform 0.2s ease;
+    background: transparent;
+}
+
+.product-section__cta::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 0.3s ease;
+    z-index: -1;
+}
+
+.product-section__cta:hover::before {
+    transform: scaleX(1);
+}
+
+.product-section--green .product-section__cta {
+    color: #1a3300;
+}
+
+.product-section--green .product-section__cta:hover {
+    color: #B5FF00;
+}
+
+.product-section--silver .product-section__cta {
+    color: #222222;
+}
+
+.product-section--silver .product-section__cta:hover {
+    color: #ffffff;
+}
+
+.product-section--blue .product-section__cta {
+    color: #002244;
+}
+
+.product-section--blue .product-section__cta:hover {
+    color: #ffffff;
+}
+
+
+/* Flavor accent bar */
+
+.product-section__accent-bar {
+    position: absolute;
+    right: 0;
+    top: 0;
+    bottom: 0;
+    width: 4px;
+    opacity: 0.5;
+}
+
+.product-section--green .product-section__accent-bar {
+    background: #39ff14;
+}
+
+.product-section--silver .product-section__accent-bar {
+    background: #888888;
+}
+
+.product-section--blue .product-section__accent-bar {
+    background: #005999;
+}
+
+
+/* ─────────────────────────────────────────
+   BODY PHASE DATA ATTRIBUTES
+   (text color inheritance per scroll phase)
+───────────────────────────────────────── */
+
+body[data-phase="1"] {
+    --body-text-color: #1a3300;
+}
+
+body[data-phase="2"] {
+    --body-text-color: #222222;
+}
+
+body[data-phase="3"] {
+    --body-text-color: #002244;
+}
+
+
+/* ─────────────────────────────────────────
+   SECTION REVEAL ANIMATIONS
+───────────────────────────────────────── */
+
+.product-section__inner {
+    opacity: 0;
+    transform: translateX(-30px);
+    transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.product-section__inner.is-revealed {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+
+/* ─────────────────────────────────────────
+   SITE FOOTER
+───────────────────────────────────────── */
+
+.site-footer {
+    background: #0a0a0a;
+    color: rgba(255, 255, 255, 0.35);
+    text-align: center;
+    padding: 3rem 2rem;
+    font-size: 0.75rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    font-family: var(--font-body);
+    border-top: 1px solid rgba(57, 255, 20, 0.15);
+}
+
+.site-footer__logo {
+    font-size: 2rem;
+    color: #39ff14;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+    font-family: var(--font-display);
+    margin-bottom: 1rem;
+    text-shadow: 0 0 10px rgba(57, 255, 20, 0.5);
+}
+
+
+/* ─────────────────────────────────────────
+   LOADING STATE
+───────────────────────────────────────── */
+
+.section-content-loading {
+    opacity: 0.3;
+    font-style: italic;
+}
+
+
+/* ─────────────────────────────────────────
+   MOBILE RESPONSIVE
+───────────────────────────────────────── */
+
+@media (max-width: 768px) {
+    /* Can scales to 50% on mobile, repositions to bottom-right */
+    #can-root {
+        right: 0;
+        width: 80px;
+        top: auto;
+        bottom: 2rem;
+        height: auto;
+        align-items: flex-end;
+    }
+    .can-wrapper {
+        width: 80px;
+        /* 50% of 160px */
+        transform: translateY(0) !important;
+    }
+    /* Hero text scales */
+    .hero-banner__logo-symbol {
+        font-size: 5rem;
+    }
+    .hero-banner__title {
+        font-size: 1.6rem;
+        letter-spacing: 0.15em;
+    }
+    /* Product sections stack */
+    .product-section {
+        padding: 6rem 2rem 6rem 2rem;
+        justify-content: center;
+    }
+    .product-section__number {
+        font-size: 5rem;
+        opacity: 0.08;
+        left: 1rem;
+        top: 1.5rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .hero-banner__subtitle {
+        letter-spacing: 0.2em;
+    }
+    .product-section__name {
+        font-size: 2.2rem;
+    }
+}
+
+
+/* ─────────────────────────────────────────
+   REDUCED MOTION PREFERENCE
+───────────────────────────────────────── */
+
+@media (prefers-reduced-motion: reduce) {
+    .can-wrapper {
+        animation: none;
+    }
+    .hero-banner__hover-layer {
+        transition: opacity 0.3s ease;
+    }
+    * {
+        transition-duration: 0.01ms !important;
+    }
+}
